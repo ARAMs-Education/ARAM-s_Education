@@ -1,0 +1,12 @@
+ git config --global user.name "ARAMs-Education"
+ git config --global user.email "arams1189education@gmail.com"
+ git init
+ git add .
+ git status
+ git commit -m "ARAM's Education"
+ git remote add origin https://github.com/ARAMs-Education/ARAM-s_Education.git
+ 
+
+
+ git push -u origin main
+ git push -u origin master

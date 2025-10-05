@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use the Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom animation for the bounce-down effect */
+        @keyframes bounce-down {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            60% {
+                transform: translateY(10%);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .animate-bounce-down {
+            animation: bounce-down 0.8s ease-out;
+        }
+
+        /* Custom media query to target screens less than 400px for smaller buttons */
+        @media (max-width: 400px) {
+            .btn-action-shrink {
+                /* Reduced height/width padding for screens < 400px */
+                padding-left: 0.75rem;
+                /* px-3 equivalent */
+                padding-right: 0.75rem;
+                /* px-3 equivalent */
+                padding-top: 0.25rem;
+                /* py-1 equivalent */
+                padding-bottom: 0.25rem;
+                /* py-1 equivalent */
+                font-size: 0.625rem;
+                /* text-xs equivalent */
+            }
+
+            .no-horizontal-padding-400 {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+
+        /* New media query to set fixed width and center text for buttons at screens < 370px */
+        /* @media (max-width: 371px) {
+            .btn-action-shrink {
+                /* Setting fixed width to 75px 
+                width: 75px !important;
+                /* Also slightly reduce font size here to fit better 
+                font-size: 0.5rem; /* ~8px */
+        /* Center the text within the fixed width button 
+                padding: auto;
+            }
+        } */
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Container -->
+    <nav class="bg-blue-800 text-white p-2 lg:p-3 rounded-b-xl shadow-lg animate-bounce-down">
+        <!-- Added custom class for responsive padding -->
+        <div class="w-full flex items-center justify-between px-4 no-horizontal-padding-400">
+            <!-- Logo and Brand Name -->
+            <div class="flex items-center">
+                <!-- A simple SVG for the logo -->
+                <!-- Increased SVG size for small screens (w-10 h-10) -->
+                <!-- <svg class="w-10 h-10 md:w-10 md:h-10 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5L12 2zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg> -->
+                <div class= "md:w-20 md:h-20 text-yellow-400 mr-2"
+                 fill="currentColor" viewBox="0 0 24 24">
+                    <img src="./assets/Logo.png" alt="" srcset="">
+                </div>
+                <!-- Changed to H1 and ensured bold styling is applied -->
+                <h1 class="font-extrabold text-xl md:text-xl logo-text flex flex-col leading-none">
+                    <!-- Increased 'ARAM's' size to text-xl (mobile/default) -->
+                    <span class="text-yellow-400 text-xl md:text-xl"> ARAM's</span>
+                    <!-- Increased 'Education' size to text-base (mobile/default) -->
+                    <span class="text-base md:text-base font-semibold text-blue-300"> Education</span>
+                </h1>
+            </div>
+
+            <!-- This entire section is now a flex container that will align items to the end -->
+            <div class="flex items-center space-x-2">
+                <!-- Navigation Links for Desktop -->
+
+                <!-- Removed 'hidden md:flex' and rely on JS to control visibility. Added ms-5 spacing. -->
+                <div id="nav-menu" class="flex items-center space-x-2 lg:space-x-2 ms-5">
+                    <ul class="flex flex-row md:space-x-2 lg:space-x-2 text-sm font-medium">
+                        <!-- Tabs with increased top border radius (rounded-t-lg) and hover effects -->
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Home</a>
+                        </li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Books</a>
+                        </li>
+                        <!-- Paper pattern - Added whitespace-nowrap and rounded-t-lg -->
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400 whitespace-nowrap">Paper
+                                pattern</a></li>
+                        <!-- How to prepare - Added whitespace-nowrap and rounded-t-lg -->
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400 whitespace-nowrap">How
+                                to prepare</a></li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Notes</a>
+                        </li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Exams</a>
+                        </li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Result</a>
+                        </li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">News</a>
+                        </li>
+                        <li><a href="#"
+                                class="px-3 py-2 rounded-t-lg transition duration-300 hover:text-yellow-400 border-b-2 border-transparent hover:bg-sky-200 hover:border-yellow-400">Blog</a>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Buttons for all screen sizes (split into Auth and About Developer for fine-grained control) -->
+                <!-- Auth Buttons (Sign Up/Login) wrapper added for 370px control -->
+                <div id="auth-buttons-wrapper" class="flex items-center space-x-2">
+                    <!-- Sign Up button - Added custom shrinking class -->
+                    <a href="#"
+                        class="bg-yellow-400 text-blue-600 font-semibold px-6 py-2 rounded-[50px] border-2 border-blue-600 hover:bg-sky-200 hover:text-yellow-400 hover:border-yellow-400 transition-colors duration-300 text-xs text-center whitespace-nowrap btn-action-shrink">Sign
+                        Up</a>
+                    <!-- Login button - Added custom shrinking class -->
+                    <a href="#"
+                        class="border-2 border-yellow-400 text-yellow-400 bg-sky-200 font-semibold px-6 py-2 rounded-[50px] hover:bg-yellow-400 hover:text-blue-600 hover:border-blue-600 transition-colors duration-300 text-xs text-center btn-action-shrink">Login</a>
+                </div>
+
+                <!-- About Developer button: Smaller by default (px-2 py-1) and larger on >= 640px (sm:px-6 sm:py-2) -->
+                <a href="#"
+                    class="bg-yellow-200 text-blue-700 border-blue-700 font-semibold px-2 py-1 sm:px-6 sm:py-2 rounded-[50px] border-2 hover:bg-blue-300 hover:text-yellow-200 hover:border-yellow-200 transition-colors duration-300 text-xs text-center"
+                    id="about-developer-btn">About Developer</a>
+
+                <!-- This is the menu icon, now on the far right. Relies on JS for visibility. -->
+                <button id="mobile-menu-button" class="text-white focus:outline-none hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu - hidden by default, shown with JS -->
+        <div id="mobile-nav-menu"
+            class="hidden w-full mt-2 bg-blue-700 rounded-lg p-2 transition-all duration-300 ease-in-out">
+            <ul class="flex flex-col space-y-1 text-white font-medium">
+                <!-- All tabs now appear in the mobile menu. -->
+
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">Home</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">Books</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200 whitespace-nowrap">Paper
+                        pattern</a></li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200 whitespace-nowrap">How
+                        to prepare</a></li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200 whitespace-nowrap">Notes</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">Exams</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">Result</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">News</a>
+                </li>
+                <li><a href="#"
+                        class="block px-3 py-2 rounded-md transition duration-300 hover:text-yellow-400 hover:bg-sky-200">Blog</a>
+                </li>
+
+                <!-- UPDATED: Action buttons for the mobile menu now use the full button styling -->
+                <!-- Added IDs for JS control below 370px -->
+                <li class="pt-4 border-t border-blue-600 mt-4 flex justify-center space-x-2" id="mobile-about-dev-li">
+                    <!-- About Developer (reusing classes from main button) -->
+                    <a href="#"
+                        class="bg-yellow-200 text-blue-700 border-blue-700 font-semibold px-4 py-2 rounded-[50px] border-2 hover:bg-blue-300 hover:text-yellow-200 hover:border-yellow-200 transition-colors duration-300 text-xs text-center">About
+                        Developer</a>
+                </li>
+                <li class="flex justify-center space-x-2 pb-2" id="mobile-auth-li">
+                    <!-- Sign Up -->
+                    <a href="#"
+                        class="bg-yellow-400 text-blue-600 font-semibold px-4 py-2 rounded-[50px] border-2 border-blue-600 hover:bg-sky-200 hover:text-yellow-400 hover:border-yellow-400 transition-colors duration-300 text-xs text-center whitespace-nowrap">Sign
+                        Up</a>
+                    <!-- Login -->
+                    <a href="#"
+                        class="border-2 border-yellow-400 text-yellow-400 bg-sky-200 font-semibold px-4 py-2 rounded-[50px] hover:bg-yellow-400 hover:text-blue-600 hover:border-blue-600 transition-colors duration-300 text-xs text-center">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <script>
+        // Get the mobile menu button and the mobile navigation menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+
+        // Add a click event listener to the button
+        mobileMenuButton.addEventListener('click', () => {
+            // Toggle the 'hidden' class on the mobile nav menu to show/hide it
+            mobileNavMenu.classList.toggle('hidden');
+        });
+
+        // JavaScript to handle breakpoints for showing/hiding elements
+        const navMenu = document.getElementById('nav-menu');
+        const authButtonsWrapper = document.getElementById('auth-buttons-wrapper');
+        const aboutDeveloperBtn = document.getElementById('about-developer-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+
+        // NEW: References to the action button list items in the mobile menu
+        const mobileAuthLi = document.getElementById('mobile-auth-li');
+        const mobileAboutDevLi = document.getElementById('mobile-about-dev-li');
+
+
+        function handleResize() {
+            const screenWidth = window.innerWidth;
+
+            // Logic for hiding the main navigation tabs (Below 1340px)
+            if (screenWidth < 1340) {
+                navMenu.classList.add('hidden');
+                mobileMenuBtn.classList.remove('hidden');
+            } else {
+                navMenu.classList.remove('hidden');
+                mobileMenuBtn.classList.add('hidden');
+            }
+
+            // Logic for hiding the About Developer button from the NAVBAR (Below 520px)
+            if (screenWidth < 520) {
+                aboutDeveloperBtn.classList.add('hidden');
+            } else {
+                aboutDeveloperBtn.classList.remove('hidden');
+            }
+
+            // UPDATED Logic: Hide Sign Up/Login buttons from the NAVBAR (Below 370px)
+            if (screenWidth < 370) {
+                authButtonsWrapper.classList.add('hidden');
+            } else {
+                authButtonsWrapper.classList.remove('hidden');
+            }
+
+            // NEW Logic: Hide action buttons from the MOBILE MENU (Above or equal to 370px)
+            // They only appear in the menu when the screen is small enough that they are removed from the main bar.
+            if (screenWidth < 370) {
+                mobileAuthLi.classList.remove('hidden');
+                mobileAboutDevLi.classList.remove('hidden');
+            } else {
+                mobileAuthLi.classList.add('hidden');
+                mobileAboutDevLi.classList.add('hidden');
+            }
+        }
+
+        // Initial check on load
+        handleResize();
+
+        // Add event listener for window resize
+        window.addEventListener('resize', handleResize);
+    </script>
+
+</body>
+
+</html>
